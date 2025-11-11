@@ -1,0 +1,64 @@
+﻿@model BookCreationDto
+@using Ketabe.Data.Entities
+@using Ketabe.Core.Constants
+
+@{
+    ViewData["Title"] = "إضافة كتاب";
+    // يتم تحميل الفئات من ViewBag الذي تم تعيينه في Controller
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+<h2>📝 إضافة كتاب جديد</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="form-label">عنوان الكتاب</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label">الوصف</label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PublishedDate" class="form-label">تاريخ النشر</label>
+                <input asp-for="PublishedDate" type="date" class="form-control" />
+                <span asp-validation-for="PublishedDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CategoryId" class="form-label">الفئة</label>
+                <select asp-for="CategoryId" class="form-control" asp-items="@(new SelectList(categories, "Id", "Name"))">
+                    <option value="">-- اختر فئة --</option>
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="coverImage" class="form-label">صورة الغلاف</label>
+                <input type="file" name="coverImage" id="coverImage" class="form-control" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus"></i> إضافة ونشر
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
